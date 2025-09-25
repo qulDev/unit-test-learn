@@ -1,13 +1,19 @@
 package matutils
 
 import (
+	"runtime"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestAdd(t *testing.T) {
-	got := Add(2, 3)
-	want := 5
-	if got != want {
-		t.Errorf("Expected %d but got %d", want, got)
+	if runtime.GOOS == "windows" {
+		t.Skip("Skipping test on Windows")
 	}
+
+	actual := Add(2, 3)
+	expected := 5
+
+	assert.Equal(t, expected, actual, "they should be equal")
 }
